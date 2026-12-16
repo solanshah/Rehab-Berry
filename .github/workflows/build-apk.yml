@@ -3,6 +3,9 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "Rehab-berry Android Project"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -11,9 +14,10 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: npm install
       - run: npx cap add android
+
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: RehabBerry-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: "Rehab-berry Android Project/android/app/build/outputs/apk/debug/app-debug.apk"
